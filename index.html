@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#13877e">
+<title>Oxygen Gym | إدارة العضويات</title>
+<style>
+:root{--ink:#202b32;--muted:#78858c;--line:#e8edef;--paper:#f5f7f7;--white:#fff;--teal:#13877e;--teal-dark:#0d6e67;--teal-soft:#e8f5f2;--orange:#c9823d;--orange-soft:#fff3e7;--red:#c45b5b;--red-soft:#fff0ef;--shadow:0 8px 28px rgba(27,48,53,.045)}
+*{box-sizing:border-box}html{width:100%;overflow-x:hidden}body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px;overflow-x:hidden}button,input,select{font:inherit;max-width:100%}button{cursor:pointer}
+.topbar{min-height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px max(24px,calc((100% - 1240px)/2));position:sticky;top:0;z-index:10;gap:12px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--teal);color:white;display:grid;place-items:center;font-size:20px}.brand-name{font-size:17px;font-weight:700;letter-spacing:-.4px}.brand-sub{color:#9aa5aa;font-size:11px;margin-right:8px}.top-actions{display:flex;align-items:center;gap:12px}.today{color:var(--muted);font-size:12px}.user-chip{display:flex;align-items:center;gap:8px;border-right:1px solid var(--line);padding-right:14px;color:#526168;font-size:12px;white-space:nowrap}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#e6f1ef;color:var(--teal-dark);display:grid;place-items:center;font-weight:bold}
+.layout{width:100%;max-width:1240px;margin:28px auto;padding:0 24px}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}h1{margin:0 0 7px;font-size:23px;font-weight:700;letter-spacing:-.5px}.subtitle{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.primary-btn{border:0;background:var(--teal);color:white;padding:11px 17px;border-radius:8px;font-size:12px;font-weight:bold;transition:background .2s}.primary-btn:hover{background:var(--teal-dark)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat-card{min-width:0;background:white;border:1px solid var(--line);border-radius:11px;padding:17px 18px;box-shadow:var(--shadow);min-height:112px}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.stat-label{color:var(--muted);font-size:11px}.stat-icon{width:29px;height:29px;flex:0 0 29px;border-radius:8px;display:grid;place-items:center;color:var(--teal);background:var(--teal-soft);font-size:14px}.stat-icon.orange{color:var(--orange);background:var(--orange-soft)}.stat-icon.red{color:var(--red);background:var(--red-soft)}.stat-number{display:block;margin-top:11px;font-size:25px;font-weight:700}
+.content-card{background:white;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}.toolbar{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.section-title{font-size:14px;font-weight:700}.section-caption{font-size:10px;color:#9aa5aa;margin-top:5px}.filters{display:flex;align-items:center;gap:8px;min-width:0}.search-wrap{position:relative;min-width:0}.search-wrap input{width:220px;height:36px;border:1px solid var(--line);border-radius:7px;padding:0 34px 0 10px;outline:none;background:#fbfcfc;font-size:11px}.search-wrap input:focus,.filters select:focus,.field input:focus,.field select:focus{border-color:#8bc8c1;box-shadow:0 0 0 3px rgba(19,135,126,.08)}.search-icon{position:absolute;right:11px;top:9px;color:#9aa5aa;pointer-events:none}.filters select{height:36px;min-width:0;border:1px solid var(--line);border-radius:7px;padding:0 10px;background:white;color:#526168;font-size:11px;outline:none}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:right;padding:12px 18px;background:#fafbfb;color:#89969b;font-size:10px;font-weight:600;white-space:nowrap}td{padding:14px 18px;border-top:1px solid #f0f2f3;font-size:11px;white-space:nowrap}tbody tr:hover{background:#fcfdfd}.member-cell{display:flex;align-items:center;gap:10px}.member-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;background:#edf4f3;color:#397e77;font-weight:bold;font-size:12px}.member-name{font-weight:bold;color:#34434a}.member-code{color:#a0aaae;font-size:9px;margin-top:4px;direction:ltr;text-align:right}.type-tag{display:inline-block;padding:5px 8px;border-radius:5px;font-size:10px}.type-normal{color:#547b8c;background:#edf5f8}.type-private{color:#8b6c42;background:#fbf3e8}.status{display:inline-flex;align-items:center;gap:6px;font-size:10px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.active{color:#23856e}.soon{color:#c18438}.expired{color:#c45b5b}.actions{display:flex;align-items:center;gap:6px}.small-btn{border:1px solid var(--line);background:white;color:#637178;padding:6px 9px;border-radius:6px;font-size:10px}.small-btn:hover{background:#f5f8f8}.renew-btn{border-color:#cce8e2;color:var(--teal-dark);background:#f2faf8}.delete-btn{color:#b96a6a}.empty{text-align:center;padding:45px 15px;color:#98a3a7;font-size:12px}.table-footer{border-top:1px solid var(--line);padding:13px 18px;display:flex;justify-content:space-between;gap:10px;color:#9aa5aa;font-size:10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(22,35,39,.38);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.show{display:flex}.modal{width:100%;max-width:440px;max-height:90vh;max-height:90dvh;background:white;border-radius:13px;box-shadow:0 20px 70px rgba(0,0,0,.16);overflow:auto}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:white}.modal-head h2{margin:0;font-size:15px}.close-btn{border:0;background:transparent;color:#879398;font-size:22px}.modal-body{padding:20px}.field{margin-bottom:15px}.field label{display:block;margin-bottom:7px;color:#69777d;font-size:11px}.field input,.field select{width:100%;height:42px;border:1px solid #e2e8e9;border-radius:7px;padding:0 11px;outline:none;background:white;font-size:12px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-actions{display:flex;gap:8px;margin-top:20px}.modal-actions button{flex:1;min-height:42px}.cancel-btn{border:1px solid var(--line);background:white;border-radius:8px;color:#69777d}.toast{position:fixed;bottom:22px;left:22px;max-width:calc(100% - 32px);background:#263b3b;color:white;padding:12px 16px;border-radius:8px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:600px){.topbar{min-height:60px;padding:9px 12px}.brand{gap:8px}.brand-mark{width:34px;height:34px;flex-basis:34px}.brand-name{font-size:15px}.brand-sub,.today{display:none}.user-chip{padding-right:8px;gap:5px;font-size:10px}.avatar{width:27px;height:27px;flex-basis:27px}.layout{padding:0 12px;margin:20px auto}.page-heading{align-items:flex-start;gap:10px;margin-bottom:17px}h1{font-size:19px}.subtitle{font-size:10px}.primary-btn{padding:10px 11px;font-size:11px;white-space:nowrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:15px}.stat-card{padding:12px;min-height:94px}.stat-label{font-size:10px}.stat-icon{width:26px;height:26px;flex-basis:26px}.stat-number{font-size:22px;margin-top:9px}.toolbar{padding:14px;align-items:stretch;flex-direction:column}.filters{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}.search-wrap{grid-column:1/-1;width:100%}.search-wrap input{width:100%;height:40px}.filters select{width:100%;height:40px;font-size:10px}.table-wrap{overflow:visible}table{display:block;min-width:0;width:100%}thead{display:none}tbody{display:grid;gap:10px;padding:12px}tbody tr.member-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;white-space:normal;box-shadow:0 3px 12px rgba(27,48,53,.025)}tbody tr.member-row:hover{background:white}tbody tr.member-row td{display:block;min-width:0;padding:0;border:0;white-space:normal;font-size:11px;line-height:1.6}tbody tr.member-row td:first-child{grid-column:1/-1;padding-bottom:10px;border-bottom:1px solid var(--line)}tbody tr.member-row td:last-child{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--line)}tbody tr.member-row td:nth-child(2):before{content:"نوع الاشتراك";display:block;color:var(--muted);font-size:9px;margin-bottom:4px}tbody tr.member-row td:nth-child(3):before{content:"مدة الاشتراك";display:block;color:var(--muted);font-size:9px;margin-bottom:4px}tbody tr.member-row td:nth-child(4):before{content:"تاريخ البداية";display:block;color:var(--muted);font-size:9px;margin-bottom:4px}tbody tr.member-row td:nth-child(5):before{content:"تاريخ الانتهاء";display:block;color:var(--muted);font-size:9px;margin-bottom:4px}tbody tr.member-row td:nth-child(6):before{content:"الحالة";display:block;color:var(--muted);font-size:9px;margin-bottom:4px}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.actions button{min-height:36px;padding:8px 4px;font-size:10px}.table-footer{padding:12px;font-size:9px;flex-wrap:wrap}.empty{padding:30px 12px;font-size:11px}.modal-backdrop{padding:10px;align-items:flex-end}.modal{max-height:88dvh;border-radius:14px 14px 10px 10px}.modal-head,.modal-body{padding:15px}.form-row{grid-template-columns:1fr;gap:0}.field input,.field select{height:44px;font-size:16px}.toast{left:12px;bottom:12px}}
+@media(max-width:360px){.user-chip{display:none}.page-heading{flex-direction:column;align-items:stretch}.page-heading .primary-btn{width:100%}.stat-card{padding:10px}.stat-label{font-size:9px}.stat-number{font-size:20px}tbody tr.member-row{gap:10px;padding:11px}}
+@media(min-width:601px) and (max-width:900px){.layout{padding:0 18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.search-wrap{flex:1}.search-wrap input{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark">🫁</div><div><span class="brand-name" dir="ltr">Oxygen Gym</span><span class="brand-sub">| إدارة العضويات</span></div></div><div class="top-actions"><span class="today" id="today"></span><div class="user-chip"><span class="avatar">O</span><span>إدارة الجيم</span></div></div></header>
+<main class="layout">
+<div class="page-heading"><div><h1>لوحة العضويات</h1><p class="subtitle">متابعة المشتركين وتجديد العضويات من مكان واحد.</p></div><button class="primary-btn" type="button" onclick="openMemberForm()">＋ إضافة مشترك</button></div>
+<section class="stats">
+<div class="stat-card"><div class="stat-top"><span class="stat-label">إجمالي المشتركين</span><span class="stat-icon">♙</span></div><strong class="stat-number" id="totalCount">0</strong></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">العضويات السارية</span><span class="stat-icon">✓</span></div><strong class="stat-number" id="activeCount">0</strong></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">تنتهي خلال 3 أيام</span><span class="stat-icon orange">◷</span></div><strong class="stat-number" id="soonCount">0</strong></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-label">العضويات المنتهية</span><span class="stat-icon red">!</span></div><strong class="stat-number" id="expiredCount">0</strong></div>
+</section>
+<section class="content-card">
+<div class="toolbar"><div><div class="section-title">قائمة المشتركين</div><div class="section-caption">بيانات العضويات المسجلة في النظام</div></div><div class="filters">
+<div class="search-wrap"><span class="search-icon">⌕</span><input type="search" id="searchInput" aria-label="البحث عن مشترك" placeholder="ابحث بالاسم أو كود العضوية..." oninput="renderMembers()"></div>
+<select id="typeFilter" aria-label="تصفية حسب نوع الاشتراك" onchange="renderMembers()"><option value="all">كل الأنواع</option><option value="عادي">عادي</option><option value="برايفت">برايفت</option></select>
+<select id="statusFilter" aria-label="تصفية حسب حالة الاشتراك" onchange="renderMembers()"><option value="all">كل الحالات</option><option value="active">سارية</option><option value="soon">قاربت على الانتهاء</option><option value="expired">منتهية</option></select>
+</div></div>
+<div class="table-wrap"><table><thead><tr><th>المشترك</th><th>نوع الاشتراك</th><th>المدة</th><th>تاريخ البداية</th><th>تاريخ الانتهاء</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="membersTable"></tbody></table><div class="empty" id="emptyMessage">لا يوجد مشتركون حتى الآن. ابدأ بإضافة أول مشترك.</div></div>
+<div class="table-footer"><span id="shownCount">عرض 0 مشترك</span><span>Oxygen Gym · Membership Desk</span></div>
+</section></main>
+<div class="modal-backdrop" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle">إضافة مشترك جديد</h2><button class="close-btn" type="button" aria-label="إغلاق" onclick="closeMemberForm()">×</button></div>
+<form class="modal-body" id="memberForm" onsubmit="saveMember(event)"><input type="hidden" id="memberId">
+<div class="field"><label for="memberName">اسم المشترك</label><input id="memberName" type="text" placeholder="اكتب الاسم بالكامل" maxlength="80" required></div>
+<div class="form-row"><div class="field"><label for="memberType">نوع الاشتراك</label><select id="memberType"><option value="عادي">عادي</option><option value="برايفت">برايفت</option></select></div><div class="field"><label for="memberDuration">مدة الاشتراك</label><select id="memberDuration"><option value="1">شهر واحد</option><option value="2">شهران</option><option value="3">3 أشهر</option></select></div></div>
+<div class="field"><label for="startDate">تاريخ بداية الاشتراك</label><input id="startDate" type="date" required></div>
+<div class="modal-actions"><button class="primary-btn" type="submit">حفظ البيانات</button><button class="cancel-btn" type="button" onclick="closeMemberForm()">إلغاء</button></div>
+</form></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const STORAGE_KEY="gym_demo_members_v1";
+let toastTimer=null;
+
+function getToday(){const now=new Date();now.setHours(0,0,0,0);return now}
+function formatLocalISO(date){const year=date.getFullYear();const month=String(date.getMonth()+1).padStart(2,"0");const day=String(date.getDate()).padStart(2,"0");return `${year}-${month}-${day}`}
+
+/* تم إصلاح شرط التاريخ: نستخدم \\d داخل النص البرمجي كـ \\d واحدة في ملف JavaScript */
+function isValidDateString(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value||"")) return false;
+  const [year,month,day]=value.split("-").map(Number);
+  const date=new Date(year,month-1,day);
+  return date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day;
+}
+
+function loadMembers(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    if(!Array.isArray(saved))return [];
+    const fallbackDate=formatLocalISO(getToday());
+    const usedIds=new Set();
+    return saved.filter(member=>member&&typeof member==="object").map((member,index)=>{
+      let id=String(member.id||`member-${Date.now()}-${index}`);
+      while(usedIds.has(id))id+=`-${index}`;
+      usedIds.add(id);
+      return {id,code:String(member.code||"OXY"+String(index+1).padStart(4,"0")),name:String(member.name||"مشترك بدون اسم"),type:member.type==="برايفت"?"برايفت":"عادي",duration:["1","2","3"].includes(String(member.duration))?String(member.duration):"1",startDate:isValidDateString(member.startDate)?member.startDate:fallbackDate};
+    });
+  }catch(error){console.error("تعذر قراءة بيانات المشتركين:",error);return []}
+}
+let members=loadMembers();
+document.getElementById("today").textContent=getToday().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function saveToStorage(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(members));return true}catch(error){console.error("تعذر حفظ بيانات المشتركين:",error);showToast("تعذر الحفظ. تحقق من مساحة التخزين وإعدادات المتصفح.");return false}}
+function makeCode(){const letters="abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ0123456789";let code;do{code="";for(let i=0;i<7;i++)code+=letters[Math.floor(Math.random()*letters.length)]}while(members.some(member=>member.code===code));return code}
+function addMonths(dateString,months){const [year,month,day]=dateString.split("-").map(Number);const target=new Date(year,month-1+Number(months),1);const lastDay=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();target.setDate(Math.min(day,lastDay));return target}
+function getEndDate(member){return addMonths(member.startDate,member.duration)}
+function daysLeft(member){const end=getEndDate(member);end.setHours(0,0,0,0);return Math.round((end-getToday())/86400000)}
+function getStatus(member){const days=daysLeft(member);if(days<0)return "expired";if(days<=3)return "soon";return "active"}
+function formatDate(date){return date.toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}
+function formatDuration(duration){if(duration==="1")return "شهر واحد";if(duration==="2")return "شهران";return duration+" أشهر"}
+function updateStats(){const active=members.filter(member=>getStatus(member)==="active").length;const soon=members.filter(member=>getStatus(member)==="soon").length;const expired=members.filter(member=>getStatus(member)==="expired").length;document.getElementById("totalCount").textContent=members.length;document.getElementById("activeCount").textContent=active;document.getElementById("soonCount").textContent=soon;document.getElementById("expiredCount").textContent=expired}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))}
+
+function renderMembers(){
+  const search=document.getElementById("searchInput").value.trim().toLowerCase();
+  const type=document.getElementById("typeFilter").value;
+  const status=document.getElementById("statusFilter").value;
+  const table=document.getElementById("membersTable");
+  const filtered=members.filter(member=>{
+    const matchesSearch=member.name.toLowerCase().includes(search)||member.code.toLowerCase().includes(search);
+    return matchesSearch&&(type==="all"||member.type===type)&&(status==="all"||getStatus(member)===status);
+  });
+  table.innerHTML="";
+  document.getElementById("emptyMessage").style.display=filtered.length?"none":"block";
+  document.getElementById("shownCount").textContent="عرض "+filtered.length+" من "+members.length+" مشترك";
+  filtered.forEach(member=>{
+    const state=getStatus(member),endDate=getEndDate(member);
+    const stateText=state==="expired"?"منتهية":state==="soon"?"تنتهي قريباً":"سارية";
+    const typeClass=member.type==="برايفت"?"type-private":"type-normal";
+    const row=document.createElement("tr");
+    row.dataset.id=member.id;row.classList.add("member-row");
+    row.innerHTML=`<td><div class="member-cell"><div class="member-avatar">${escapeHTML(member.name.trim().charAt(0)||"؟")}</div><div><div class="member-name">${escapeHTML(member.name)}</div><div class="member-code">${escapeHTML(member.code)}</div></div></div></td>
+    <td><span class="type-tag ${typeClass}">${escapeHTML(member.type)}</span></td><td>${formatDuration(member.duration)}</td>
+    <td>${formatDate(new Date(member.startDate+"T12:00:00"))}</td><td>${formatDate(endDate)}</td><td><span class="status ${state}">${stateText}</span></td>
+    <td><div class="actions">${state==="expired"?'<button class="small-btn renew-btn" data-action="renew" type="button">تجديد</button>':""}<button class="small-btn" data-action="edit" type="button">تعديل</button><button class="small-btn delete-btn" data-action="delete" type="button">حذف</button></div></td>`;
+    table.appendChild(row);
+  });
+  updateStats();
+}
+
+document.getElementById("membersTable").addEventListener("click",function(event){
+  const btn=event.target.closest("button[data-action]");if(!btn)return;
+  const row=btn.closest("tr");if(!row)return;
+  const id=row.dataset.id,action=btn.dataset.action;
+  if(action==="renew")renewMember(id);else if(action==="edit")editMember(id);else if(action==="delete")deleteMember(id);
+});
+
+function openMemberForm(member=null){
+  document.getElementById("memberForm").reset();
+  document.getElementById("memberId").value=member?member.id:"";
+  document.getElementById("modalTitle").textContent=member?"تعديل بيانات المشترك":"إضافة مشترك جديد";
+  document.getElementById("memberName").value=member?member.name:"";
+  document.getElementById("memberType").value=member?member.type:"عادي";
+  document.getElementById("memberDuration").value=member?member.duration:"1";
+  document.getElementById("startDate").value=member?member.startDate:formatLocalISO(getToday());
+  document.getElementById("memberModal").classList.add("show");
+  document.getElementById("memberName").focus();
+}
+function closeMemberForm(){document.getElementById("memberModal").classList.remove("show")}
+
+function saveMember(event){
+  event.preventDefault();
+  const id=document.getElementById("memberId").value;
+  const name=document.getElementById("memberName").value.trim();
+  const type=document.getElementById("memberType").value;
+  const duration=document.getElementById("memberDuration").value;
+  const startDate=document.getElementById("startDate").value;
+  if(!name||!isValidDateString(startDate)){showToast("أدخل اسمًا وتاريخًا صحيحًا.");return}
+  const oldMembers=members.map(member=>({...member}));
+  if(id){
+    const member=members.find(item=>item.id===id);if(!member)return;
+    Object.assign(member,{name,type,duration,startDate});
+  }else{
+    const newId=window.crypto&&typeof window.crypto.randomUUID==="function"?window.crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+    members.unshift({id:newId,code:makeCode(),name,type,duration,startDate});
+  }
+  if(!saveToStorage()){members=oldMembers;return}
+  renderMembers();closeMemberForm();showToast(id?"تم تحديث بيانات المشترك":"تمت إضافة المشترك في أول القائمة");
+}
+function editMember(id){const member=members.find(item=>item.id===id);if(member)openMemberForm(member)}
+function renewMember(id){
+  const member=members.find(item=>item.id===id);if(!member)return;
+  const oldMembers=members.map(item=>({...item}));member.startDate=formatLocalISO(getToday());
+  if(!saveToStorage()){members=oldMembers;return}
+  renderMembers();showToast("تم تجديد اشتراك "+member.name);
+}
+function deleteMember(id){
+  const member=members.find(item=>item.id===id);if(!member)return;
+  if(!confirm("هل تريد حذف اشتراك "+member.name+"؟"))return;
+  const oldMembers=members;members=members.filter(item=>item.id!==id);
+  if(!saveToStorage()){members=oldMembers;return}
+  renderMembers();showToast("تم حذف المشترك");
+}
+function showToast(message){
+  const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);
+}
+document.getElementById("memberModal").addEventListener("click",function(event){if(event.target===this)closeMemberForm()});
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMemberForm()});
+renderMembers();
+</script>
+</body>
+  </html>
