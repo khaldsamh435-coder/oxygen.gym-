@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#13877e">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#087f83">
 <title>Oxygen Gym | إدارة العضويات</title>
 <style>
 :root{--ink:#202b32;--muted:#78858c;--line:#e8edef;--paper:#f5f7f7;--white:#fff;--teal:#13877e;--teal-dark:#0d6e67;--teal-soft:#e8f5f2;--orange:#c9823d;--orange-soft:#fff3e7;--red:#c45b5b;--red-soft:#fff0ef;--shadow:0 8px 28px rgba(27,48,53,.045)}
@@ -176,5 +177,12 @@ document.getElementById("memberModal").addEventListener("click",function(event){
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMemberForm()});
 renderMembers();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+  </script>
 </body>
   </html>
